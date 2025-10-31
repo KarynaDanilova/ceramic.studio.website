@@ -1,0 +1,222 @@
+/* ===== HERO ===== */
+.course-hero {
+  background: url("../media/course/course-1.jpg") center center / cover no-repeat;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.course-hero .hero-overlay {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.course-hero .hero-content {
+  color: var(--white);
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+}
+
+.hero-content h1{
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ===== COURSES ===== */
+.courses {
+  max-width: 900px;
+  margin: 4rem auto;
+  padding-inline: min(5vw, 2rem);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--thulian-pink);
+}
+
+.course-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.course-item {
+  border-bottom: 1px solid var(--light-gray);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Skjul checkbox */
+.course-toggle {
+  display: none;
+}
+
+.course-header {
+  width: 100%;
+  background: var(--white);
+  padding: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--jet);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.course-header:hover {
+  background: var(--light-sky-blue);
+  color: var(--white);
+}
+
+.course-header .arrow {
+  transition: transform 0.3s ease;
+}
+.course-toggle:checked + .course-header {
+  background: var(--light-sky-blue);
+  color: var(--white);
+}
+/* Roter arrow når åpen */
+.course-toggle:checked + .course-header .arrow {
+  transform: rotate(180deg);
+}
+
+/* Innhold lukket som default */
+.course-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  background: var(--white);
+  padding-inline: 1.2rem;
+  gap: 1.3rem;
+}
+
+/* Innhold åpen når checkbox checked */
+.course-toggle:checked + .course-header + .course-content {
+  max-height: 1000px; /* stor nok høyde for innholdet */
+}
+
+/* Inner padding */
+.course-content-inner {
+  padding-block: 1rem;
+  padding-bottom: 2rem;
+  padding-top: 1.5rem;
+}
+
+.course-content p {
+  margin: 0.5rem 0;
+  color: var(--jet);
+  padding-bottom: 1rem;
+}
+.course-content p:last-child {
+  padding-bottom: 3rem;
+}
+.course-content .btn {
+  margin-top: 1rem;
+}
+strong{
+  color: var(--thulian-pink);
+}
+.course-content-inner a.btn.btn-dark {
+  display: inline-block; 
+  margin-top: 1.5rem; 
+}
+/* Responsiv */
+@media (max-width: 600px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .course-header {
+    font-size: 1rem;
+  }
+}
+
+/* ===== PROMO SECTION ===== */
+.promo {
+  background: var(--white);
+  padding: 1.5rem;
+  padding-top: 3rem;
+}
+
+.promo-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+
+.promo-text {
+  flex: 1 1 400px;
+  max-width: 500px;
+}
+
+.promo-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+  color: var(--light-sky-blue);
+}
+
+.promo-text p {
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--jet);
+}
+
+.promo-text p:last-of-type {
+  margin-bottom: 3rem; 
+}
+
+.promo-gallery {
+  flex: 1 1 400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  position: relative;
+}
+
+.promo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.promo-img.large {
+  grid-column: 1 / 3;
+  height: 350px;
+}
+
+.promo-img.small {
+  height: 200px;
+}
+
+/* Responsiv */
+@media (max-width: 600px) {
+  .promo-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .promo-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-img.large {
+    height: 300px;
+  }
+}

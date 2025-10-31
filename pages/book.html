@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceramic Studio | Book</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="book.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Actor&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+        <a href="../index.html" class="navbar-logo">
+          <img src="../media/ceramic_studio_logo.png" alt="Ceramic Studio Logo">
+        </a>
+        <h1 class="navbar-title">Ceramic Studio</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="course.html" class="nav-link">Course</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="book.html" class="nav-link nav-cta active">Book</a>
+      </nav>
+      <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="book-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Book Your Experience</h1>
+      <p>We’re excited to have you in our studio! Fill out the form below and we’ll get in touch.</p>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING FORM ========== -->
+  <section class="book-section">
+    <div class="book-container">
+      <h2>Booking Form</h2>
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="name">Name *</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+
+        <div class="form-group">
+          <label for="type">Select experience type *</label>
+          <select id="type" name="type" required>
+            <option value="">-- Please choose --</option>
+            <option value="class">Pottery Class</option>
+            <option value="workshop">Private Workshop</option>
+            <option value="studio">Open Studio Time</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Preferred date *</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="participants">Number of participants</label>
+          <input type="number" id="participants" name="participants" min="1">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us more about your booking..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-dark">Send Booking Request</button>
+      </form>
+
+      <p id="form-success" class="form-success hidden">Thank you! We’ll contact you soon.</p>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <img src="../media/ceramic_studio_logo.png" alt="Ceramic Studio Logo" class="footer-logo">
+        <h3 class="footer-title">Ceramic Studio</h3>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <p>yourmail@gmail.com</p>
+        <p>+47 999 99 999</p>
+        <p>@yourinstagram</p>
+      </div>
+
+      <div class="footer-col footer-links">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="book.html">Book</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-row footer-note">Made with ♥ in Norway</div>
+      <div class="footer-row footer-copy">&copy; <span id="year"></span> Ceramic Studio. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

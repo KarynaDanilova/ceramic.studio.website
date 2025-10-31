@@ -1,0 +1,104 @@
+/* ========== HERO SECTION ========== */
+.book-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("../media/book/book-1.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+}
+/* 📱 Litt ekstra luft på små skjermer */
+@media (max-width: 700px) {
+  .book-hero .hero-content {
+    padding: 0 2rem;
+  }
+  .book-section{
+    padding: 0 4rem;
+  }
+}
+.book-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+.book-hero .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding-inline: min(5vw, 3rem);
+}
+
+.book-hero .hero-content h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ========== FORM SECTION ========== */
+.book-section {
+  background: var(--white);
+  padding-block: clamp(3rem, 8vw, 6rem);
+  color: var(--jet);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: min(5vw, 3rem);
+}
+
+.book-container {
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.book-container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+input, select, textarea {
+  padding: 0.8rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--light-sky-blue);
+}
+
+/* Success message */
+.form-success {
+  margin-top: 1.5rem;
+  color: var(--thulian-pink);
+  text-align: center;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}

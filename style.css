@@ -1,0 +1,850 @@
+:root {
+  --thulian-pink: #e56399ff;
+  --olive: #84732bff;
+  --light-sky-blue: #86c4e8ff;
+  --jet: #2f2b28ff;
+  --white: #fdfbf9ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Actor';
+  background-color: var(--white);
+  color: var(--jet);
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--white);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: min(5vw, 3rem);
+  margin: 0 auto;
+  padding: 0.6rem 2rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* avstand mellom logo og tittel */
+}
+
+.navbar-logo img {
+  height: 50px;
+  width: auto;
+}
+
+.navbar-title {
+  font-size: 1.8rem;
+  color: var(--jet);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--jet);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--thulian-pink);
+}
+
+.nav-cta {
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: var(--jet);
+  color: var(--white) !important;
+  transition: background 0.3s ease;
+}
+
+.nav-cta:hover {
+  background: var(--thulian-pink);
+}
+
+/* ========== HAMBURGER MENU ========== */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  padding-right: auto;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+  background-color: var(--jet);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .nav-links {
+    position: fixed;
+    right: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: var(--white);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding-block: 1rem;   /* jevn luft over og under */
+    gap: 1rem;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-link {
+    margin: 0;
+    color: var(--jet);
+    font-size: 1.2rem;
+    padding: 0.4rem 0;  
+  }
+  /* CTA-knapp ("Book") */
+  .nav-cta {
+    padding: 0.6rem 1.4rem;  /* litt mer luft for touch */
+    border-radius: 0.5rem;
+    background: var(--jet);
+    color: var(--white) !important;
+    font-weight: 600;
+    display: inline-block;
+  }
+}
+/* ========== HERO SECTION ========== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("media/home/home-1.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
+  min-height: calc(110vh - var(--nav-height, 80px));
+
+}
+
+/* Mørk overlay for kontrast */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* Tekst og knapper */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding-inline: min(5vw, 3rem);
+}
+
+.hero-content h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Knapper */
+.hero-buttons {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-light {
+  background: var(--white);
+  color: var(--jet);
+}
+
+.btn-light:hover {
+  background: var(--light-sky-blue);
+  color: var(--white);
+}
+
+.btn-dark {
+  background: var(--jet);
+  color: var(--white);
+}
+
+.btn-dark:hover {
+  background: var(--thulian-pink);
+}
+
+/* Responsiv */
+@media (max-width: 600px) {
+  .hero {
+    height: 90vh;
+  }
+  .hero-content h1 {
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
+  }
+  .fullscreen-hero .hero-content {
+    padding: 0 2rem;
+  }
+}
+
+
+/* ========== VISIT SECTION ========== */
+.visit {
+  background: var(--white);
+  padding-block: clamp(3rem, 8vw, 6rem);
+  color: var(--jet);
+  max-width: 1200px;        /* begrenser bredde på store skjermer */
+  margin-inline: auto;       /* sentrerer containeren */
+  padding-inline: min(5vw, 3rem);
+}
+
+.visit-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: min(5vw, 3rem);
+  flex-wrap: wrap;
+}
+
+/* Tekst */
+.visit-text {
+  flex: 1 1 350px;
+}
+
+.visit-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+  color: var(--light-sky-blue);
+}
+
+.visit-text p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: var(--jet);
+}
+
+/* Kontaktinfo */
+.contact-info p,
+.contact-info a {
+  font-size: 1rem;
+  color: var(--jet);
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  color: var(--thulian-pink);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0;
+}
+
+.social-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.visit-map {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.visit-map img {
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Responsiv */
+@media (max-width: 768px) {
+  .visit-container {
+    flex-direction: column;
+    gap: 0;
+    padding:1.5rem;
+  }
+
+  .visit-map img {
+    max-width: 100%;
+  }
+}
+
+/* ========== ABOUT STUDIO SECTION ========== */
+.about-studio {
+  background: var(--white);
+  padding-block: 0;
+  color: var(--jet);
+  max-width: 1200px;        /* begrenser bredde på store skjermer */
+  margin-inline: auto;       /* sentrerer containeren */
+  padding-inline: min(5vw, 3rem);
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: min(5vw, 3rem);
+  flex-wrap: wrap;
+}
+
+/* Bilde av eier */
+.about-image {
+  flex: 1 1 350px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  border-radius: 0.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Tekst */
+.about-text {
+  flex: 1 1 350px;
+  text-align: left;
+  justify-content: flex-start;  
+  align-items: flex-start; 
+}
+
+.about-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+  color: var(--light-sky-blue);
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--jet);
+  margin-top: 0; 
+}
+
+@media (max-width: 700px){
+  .about-container {
+    flex-direction: column;
+    align-items: flex-start !important; /* tvinger venstrestilling */
+    gap: 1.5rem;
+    padding-inline: min(5vw, 1.5rem);
+  }
+
+  .about-text {
+    width: 100% !important;
+    flex: 1 1 100%;
+    text-align: left !important;
+    margin-left: 0 !important;
+    padding-bottom: 1.5rem;
+  }
+
+  .about-image{
+    order: 2;
+    flex: 1 1 100%; 
+    display: flex;
+    justify-content: center; 
+  }
+
+  .about-image img {
+    width: 100%; 
+    height: auto;
+  }
+  .gallery-text{
+    padding: 0 1.5rem;
+    width:100%;
+  }
+  .about-text h2,
+    .about-text p {
+      text-align: left !important;
+      margin-left: 0 !important;
+    }
+  }
+
+/* ========== GALLERY PREVIEW ========== */
+.gallery-preview {
+  text-align: center;
+  padding-inline: min(5vw, 3rem);
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.gallery-grid img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  object-fit: cover;
+  aspect-ratio: 1 / 1; /* gjør bildene kvadratiske */
+}
+
+
+.gallery-text {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: var(--jet);
+}
+@media (max-width: 700px){
+  .about-container {
+    flex-direction: column;   /* stable tekst og bilde vertikalt */
+    align-items: center;      /* sentrerer alt horisontalt */
+    gap: 2rem;                /* mellomrom mellom tekst og bilde */
+  }
+  .gallery-preview{
+    margin:0;
+    padding:0;
+  }
+  .gallery-grid{
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding:1.5rem;
+  }
+  .about-text {
+    order: 1;
+    flex: 1 1 100%;           /* tar full bredde */
+    text-align: center;       /* sentrerer teksten som gallery-preview */
+    margin-bottom: 0;
+  }
+
+  .about-image {
+    order: 2;
+    flex: 1 1 100%;           /* tar full bredde */
+    display: flex;
+    justify-content: center;  /* holder bildet sentrert */
+  }
+
+  .about-image img {
+    width: 100%;  
+    height: auto;
+  }
+}
+/* Responsiv */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    padding:1.5rem;
+  }
+
+  .about-image img {
+    max-width: 100%;
+  }
+}
+/* ========== WORKSHOPS SECTION ========== */
+.workshops {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background-color: var(--white);
+  max-width: 1200px;        /* begrenser bredde på store skjermer */
+  margin-inline: auto;       /* sentrerer containeren */
+  padding-inline: min(5vw, 3rem);
+}
+
+.workshops-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 900px;           /* balanserer med de andre seksjonene */
+  margin-inline: auto;        /* sentrert */
+}
+
+.workshops-images {
+  display: contents; /* slik at bildene legges direkte inn i gridet */
+}
+
+.workshops-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* gjør at første og tredje bilde havner riktig plass */
+.workshops-images img:nth-child(1) {
+  grid-area: 1 / 1; /* topp-venstre */
+}
+.workshops-images img:nth-child(2) {
+  grid-area: 2 / 1; /* bunn-venstre */
+}
+.workshops-images img:nth-child(3) {
+  grid-area: 2 / 2; /* bunn-høyre */
+}
+
+/* tekst-ruten øverst til høyre */
+.workshops-text {
+  grid-area: 1 / 2;
+  color: var(--jet);
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  align-items: flex-start;
+  padding: clamp(1rem, 4vw, 2rem);
+  text-align: left;
+}
+
+.workshops-text h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+
+.workshops-text p {
+  margin-bottom: 1rem;
+  max-width: 18rem;
+}
+
+/* knapp */
+.btn-primary {
+  background-color: var(--jet);
+  color: var(--white);
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--thulian-pink);
+}
+
+/* Responsiv for mobil – gjør det til én kolonne */
+@media (max-width: 700px) {
+  .workshops-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .workshops-text {
+    grid-area: auto;
+    order: 1;
+  }
+
+  .workshops-images {
+    order:2;
+    display: flex;           /* use flex on mobile */
+    flex-direction: column;  /* stack images vertically */
+    align-items: center;     /* center horizontally */
+    gap: 1rem;               /* optional spacing between images */
+  }
+
+  .workshops-images img {
+    aspect-ratio: 16 / 9;
+    width: 90%; /* optional: make images slightly smaller than container */
+    height: auto;
+    border-radius: 0.75rem;
+  }
+}
+
+
+/* ========== FOOTER ========== */
+.footer {
+  background: var(--jet);
+  color: var(--white);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-family: 'Actor', sans-serif;
+}
+
+/* Grid: 3 kolonner i første rad, så 2 rader for note/copy */
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: min(5vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* 3 like kolonner */
+  grid-auto-rows: auto;
+  gap: 0;
+  align-items: center;
+}
+
+/* Kolonne-stiler */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;    /* horisontalt sentrum */
+  justify-content: center; /* vertikalt sentrum */
+  text-align: center;
+  gap: 0.4rem;
+}
+
+/* ========== FOOTER CONTENT ========== */
+
+/* Logo + title */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* sentrerer horisontalt */
+  justify-content: center;   /* sentrerer vertikalt */
+  text-align: center;
+}
+
+.footer-logo {
+  width: 110px;
+  filter: brightness(0) invert(1); /* gjør logo hvit hvis nødvendig */
+  margin-bottom: 0.5rem;
+}
+
+.footer-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* Contact info + links */
+.footer-contact,
+.footer-links ul {
+  display: flex;
+  flex-wrap: wrap;     
+  justify-content: center; 
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-contact p,
+.footer-links li {
+  margin: 0;
+  font-size: 0.95rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--thulian-pink);
+}
+
+/* Rad 2: note + copy — plasseres under og dekker alle kolonner */
+.footer-note,
+.footer-copy {
+  grid-column: 1 / -1; 
+  text-align: center;
+  margin: 0;
+  padding-top: 0.6rem;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+.footer-note { margin-top: 3rem; }
+.footer-copy { margin-top: 0; opacity: 0.7; font-size: 0.85rem; }
+
+@media (max-width: 700px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+    .footer-links li { margin: 8px 0; }
+}
+
+
+
+/* ========================= */
+/* 📱 MOBIL (under 700px)   */
+/* ========================= */
+@media (max-width: 700px) {
+  section,
+  footer,
+  .gallery-section,
+  .gallery-grid,
+  .gallery-title,
+  .gallery-end {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    line-height: 1.3;
+  }
+
+  p, li {
+    font-size: clamp(1rem, 4vw, 1.1rem);
+    line-height: 1.6;
+  }
+
+  .gallery-content,
+  .gallery-container,
+  .footer-grid {
+    gap: 1.5rem;
+  }
+
+  [style*="translateY"],
+  .gallery-container img {
+    transform: none !important;
+  }
+
+  .gallery-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+  }
+
+  .btn,
+  .nav-cta {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  nav,
+  footer {
+    text-align: center;
+  }
+
+  footer p,
+  footer li {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ========================= */
+/* 💻 NETTBRETT (701–1000px) */
+/* ========================= */
+@media (min-width: 701px) and (max-width: 1000px) {
+  section,
+  footer,
+  .gallery-section,
+  .gallery-grid,
+  .gallery-title,
+  .gallery-end {
+    padding-inline: min(6vw, 2.5rem);
+    padding-block: min(8vw, 4rem);
+    margin: 0 auto;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gallery-content {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .gallery-container {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  img {
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 2.8rem);
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .btn {
+    font-size: 1.05rem;
+    padding: 1rem 2rem;
+  }
+}
+
+
+
+
+
+

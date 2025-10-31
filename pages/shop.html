@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceramic Studio | Shop</title>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="shop.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Actor&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-brand">
+      <a href="index.html" class="navbar-logo">
+        <img src="../media/ceramic_studio_logo.png" alt="Ceramic Studio Logo">
+      </a>
+      <h1 class="navbar-title">Ceramic Studio</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="course.html" class="nav-link">Course</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="book.html" class="nav-link nav-cta">Book</a>
+      </nav>
+
+      <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </header>
+  <!-- Shop Section -->
+  <section class="shop-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Our Handcrafted Ceramics</h1>
+      <p>Contact us to order: <a class="phone-number" href="tel:+4799999999">+47 999 99 999</a></p>
+    </div>
+  </section>
+
+  <section class="shop-categories">
+    <button class="category-btn" data-category="all">All</button>
+    <button class="category-btn" data-category="mugs">Mugs</button>
+    <button class="category-btn" data-category="bowls">Bowls</button>
+    <button class="category-btn" data-category="plates">Plates</button>
+    <button class="category-btn" data-category="vases">Vases</button>
+  </section>
+
+  <section class="shop-products">
+    <div class="products-container" id="products-container">
+      <!-- Produkter fylles ut av JS -->
+    </div>
+  </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <!-- Rad 1: kolonner -->
+        <div class="footer-col footer-brand">
+          <img src="../media/ceramic_studio_logo.png" alt="Ceramic Studio Logo" class="footer-logo">
+          <h3 class="footer-title">Ceramic Studio</h3>
+        </div>
+
+        <div class="footer-col footer-contact">
+          <p>yourmail@gmail.com</p>
+          <p>+47 999 99 999</p>
+          <p>@yourinstagram</p>
+        </div>
+
+        <div class="footer-col footer-links">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/gallery.html">Gallery</a></li>
+            <li><a href="pages/shop.html">Shop</a></li>
+            <li><a href="pages/book.html">Book</a></li>
+          </ul>
+        </div>
+
+        <!-- Rad 2: note + copy (dekker hele bredden) -->
+        <div class="footer-row footer-note">Made with ♥ in Norway</div>
+        <div class="footer-row footer-copy">&copy; <span id="year"></span> Ceramic Studio. All rights reserved.</div>
+      </div>
+    </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

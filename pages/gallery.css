@@ -1,0 +1,296 @@
+:root {
+  --thulian-pink: #e56399ff;
+  --olive: #84732bff;
+  --light-sky-blue: #86c4e8ff;
+  --jet: #2f2b28ff;
+  --white: #fdfbf9ff;
+}
+body {
+  font-family: 'Actor';
+  background-color: var(--white);
+  color: var(--jet);
+}
+/* ========== HERO ========== */
+.gallery-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("../media/gallery/gallery-1.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+}
+
+.gallery-hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.gallery-hero .hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.gallery-hero p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+/* ========== SECTION BASE ========== */
+.gallery-title-2nd{
+  background: var(--white);
+  padding-block: clamp(3rem, 8vw, 6rem);
+  color: var(--jet);
+  max-width: 1200px;        /* begrenser bredde på store skjermer */
+  margin-inline: auto;       /* sentrerer containeren */
+  padding-inline: min(5vw, 3rem);
+}
+.gallery-title-2nd h2{
+  width: 100%;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--thulian-pink);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  position: relative;
+  padding-bottom: 1rem;
+}
+@media (max-width: 700px){
+  .gallery-title-2nd h2{
+    font-size: 2rem;
+    padding:1.5rem;
+  }
+}
+
+.gallery-section {
+  background: var(--white);
+  padding-block: clamp(3rem, 8vw, 6rem);
+  padding-bottom: 0;
+  color: var(--jet);
+  max-width: 1200px;        /* begrenser bredde på store skjermer */
+  margin-inline: auto;       /* sentrerer containeren */
+  padding-inline: min(5vw, 3rem);
+}
+
+
+.gallery-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: min(5vw, 3rem);
+  flex-wrap: wrap;
+}
+
+.gallery-section.reverse .gallery-content {
+  flex-direction: row-reverse;
+  padding-block: 0;
+}
+
+.gallery-page-text {
+  flex: 1 1 350px;
+}
+
+.gallery-page-text h2{
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+  color: var(--light-sky-blue);
+}
+
+.gallery-page-text p{
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  color: var(--jet);
+}
+
+.gallery-img {
+  flex: 1 1 15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-img img {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* dette gir deg 4x5-forholdet */
+  object-fit: cover;   /* fyll rammen uten å forvrenge bildet */
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+@media (max-width: 700px) {
+  .gallery-img img {
+    aspect-ratio: 3 / 4; /* litt lavere bilder på små skjermer */
+  }
+}
+
+
+.gallery-img img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+/* ========== MOMENTS GRID SECTION ========== */
+.gallery-grid {
+  width: 100%;
+  background: var(--white);
+  padding-block: clamp(3rem, 8vw, 6rem);
+  color: var(--jet);
+  display: flex;
+  flex-direction: column; /* 🔥 viktig – sørger for at h2 er over bildene */
+  align-items: center;
+  gap: 2rem;
+}
+
+
+/* Grid for bildene */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1rem;
+  max-width: 1200px;
+  width: 100%;
+  padding-inline: min(5vw, 3rem);
+  
+}
+
+/* Kvadratiske bilder i sjakkmønster */
+.gallery-container img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+
+}
+
+/* Sjakkmønster – forskyv annenhver “rute” litt opp/ned */
+.gallery-container img:nth-child(odd) {
+  transform: translateY(-100px);
+}
+.gallery-container img:nth-child(even) {
+  transform: translateY(100px);
+}
+
+/* Responsiv: fjern forskyvning på små skjermer */
+@media (max-width: 700px) {
+  .gallery-container img:nth-child(odd),
+  .gallery-container img:nth-child(even) {
+    transform: none;
+  }
+}
+
+/* ===== MOBILE SPACING FIX ===== */
+@media (max-width: 700px) {
+
+  /* Jevn spacing og litt ekstra luft på sidene */
+  
+  .gallery-section,
+  .gallery-grid{
+    padding: 1.5rem;
+  }
+  .gallery-title h2{
+    font-size: 2rem;
+    padding:0;
+    padding-block:0;
+  }
+  .gallery-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  .gallery-content:first-child{
+    padding-top:1.5rem;
+  }
+  .gallery-page-text{
+    padding:0;
+    flex: 0 0 auto;
+  }
+  /* Bildegalleriet */
+  .gallery-container {
+    gap: 0.75rem;
+    padding-inline: min(7vw, 2rem); /* samme luft på sidene */
+    margin-top: 0;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    
+  }
+
+  .gallery-container img {
+    transform: none;
+    border-radius: 10px;
+  }
+
+  /* End-seksjon */
+  .gallery-end {
+    padding-block: 3rem;
+  }
+
+  .gallery-end p {
+    font-size: 1rem;
+  }
+
+  /* Litt mindre overskrifter på små skjermer */
+  .gallery-page-text h2,
+  .gallery-title h2,
+  .gallery-end h2 {
+    font-size: 2rem;
+  }
+  .gallery-section.reverse .gallery-content {
+    flex-direction: column-reverse;
+    padding-bottom:0;
+  }
+  .gallery-page-text p {
+    white-space: normal; /* sikrer at teksten bryter linjer som vanlig */
+  }
+}
+
+
+/* ========== END ========== */
+.gallery-end {
+  background: var(--light-sky-blue);
+  color: var(--white);
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.gallery-end h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.gallery-end p {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.gallery-end .btn {
+  background: var(--white);
+  color: var(--jet);
+  padding: 0.9rem 1.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.gallery-end .btn:hover {
+  background: var(--thulian-pink);
+  color: var(--white);
+}
